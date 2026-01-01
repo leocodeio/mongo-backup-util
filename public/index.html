@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MongoDB Backup Utility</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>MongoDB Backup Utility</h1>
+    
+    <div class="input-section">
+      <div class="form-group">
+        <label for="sourceUrl">Source MongoDB URL:</label>
+        <input type="text" id="sourceUrl" placeholder="mongodb://localhost:27017/source_db" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="destinationUrl">Destination MongoDB URL:</label>
+        <input type="text" id="destinationUrl" placeholder="mongodb://localhost:27017/destination_db" required>
+      </div>
+      
+      <button id="backupBtn" class="btn-primary">Start Backup</button>
+    </div>
+
+    <div id="progressSection" class="progress-section hidden">
+      <h2>Backup Progress</h2>
+      
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+        <span id="progressText" class="progress-text">0%</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Status</h3>
+          <p id="statusValue">In Progress</p>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Current Collection</h3>
+          <p id="currentCollectionValue">-</p>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Documents Copied</h3>
+          <p><span id="documentsCopiedValue">0</span> / <span id="totalDocumentsValue">0</span></p>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Collections</h3>
+          <p><span id="collectionsProcessedValue">0</span> / <span id="totalCollectionsValue">0</span></p>
+        </div>
+      </div>
+
+      <div id="errorSection" class="error-section hidden">
+        <h3>Error:</h3>
+        <p id="errorValue"></p>
+      </div>
+
+      <div id="collectionsSection" class="collections-section">
+        <h3>Processed Collections:</h3>
+        <ul id="collectionsList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
